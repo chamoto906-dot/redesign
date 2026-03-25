@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kibwezi Tiles and Ceramics offers premium tiles, sanitaryware, sinks, toilets, and bathroom fittings in Nairobi, Kenya." />
+  <title>Kibwezi Tiles & Ceramics | Premium Tiles, Bathrooms & Interiors</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: rgba(255,255,255,0.8);
+      --surface-strong: #ffffff;
+      --text: #172026;
+      --muted: #5f6b72;
+      --primary: #0f766e;
+      --primary-dark: #0b5b56;
+      --accent: #c48a3a;
+      --accent-soft: #f1e2c7;
+      --border: rgba(23, 32, 38, 0.1);
+      --shadow: 0 18px 50px rgba(17, 24, 39, 0.08);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --max: 1220px;
+      --header-h: 82px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(196,138,58,0.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(15,118,110,0.12), transparent 26%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    ul { list-style: none; }
+
+    .container { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
+    .section { padding: 5.5rem 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .82rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: .9rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 99px;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.08;
+      letter-spacing: -.03em;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 5.5rem);
+      font-weight: 800;
+      color: #fff;
+    }
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      font-weight: 800;
+    }
+    .lead {
+      font-size: clamp(1.02rem, 1.8vw, 1.15rem);
+      color: var(--muted);
+      max-width: 720px;
+    }
+    .muted { color: var(--muted); }
+
+    .btn, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      min-height: 52px;
+      padding: 0 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: .25s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 14px 30px rgba(15,118,110,.22);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-outline {
+      color: #fff;
+      border-color: rgba(255,255,255,.25);
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(6px);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.14); }
+
+    .card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(246,244,239,.72);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(23,32,38,.08);
+    }
+    .nav {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(15,118,110,.22);
+      flex: 0 0 auto;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: .98rem;
+      letter-spacing: .04em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.3rem;
+    }
+    .nav-links a {
+      font-weight: 600;
+      color: #213038;
+      position: relative;
+      padding: .35rem 0;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -.1rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width .25s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: .75rem; }
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .75rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.75);
+      font-weight: 700;
+    }
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 2px;
+      margin: 0 auto;
+      background: #132027;
+      transition: .25s ease;
+    }
+    .menu-toggle::before { transform: translateY(-6px); }
+    .menu-toggle::after { transform: translateY(6px); }
+    .menu-toggle span { transform: translateY(0); }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        linear-gradient(110deg, rgba(15,22,28,.78), rgba(15,22,28,.52)),
+        url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: calc(100svh - var(--header-h));
+      display: flex;
+      align-items: center;
+      padding: 4rem 0 3rem;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 140px;
+      background: linear-gradient(180deg, rgba(246,244,239,0), var(--bg));
+      z-index: -1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 2rem;
+      align-items: end;
+    }
+    .hero-copy p {
+      margin: 1.1rem 0 1.9rem;
+      color: rgba(255,255,255,.85);
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      max-width: 650px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      max-width: 760px;
+    }
+    .hero-highlight {
+      padding: 1rem 1.05rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      color: #fff;
+    }
+    .hero-highlight strong { display: block; font-size: 1.2rem; margin-bottom: .2rem; }
+    .hero-highlight span { color: rgba(255,255,255,.76); font-size: .95rem; }
+
+    .hero-panel {
+      padding: 1.25rem;
+      border-radius: 30px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(16px);
+      color: #fff;
+      box-shadow: 0 30px 60px rgba(0,0,0,.22);
+    }
+    .hero-panel .panel-image {
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.8;
+      margin-bottom: 1rem;
+    }
+    .hero-panel .panel-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .panel-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: .75rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .45rem .75rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.13);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .price {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .floating-contact {
+      margin-top: -3rem;
+      position: relative;
+      z-index: 3;
+    }
+    .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(255,255,255,.6);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      box-shadow: 0 22px 55px rgba(17,24,39,.12);
+    }
+    .contact-item {
+      display: flex;
+      gap: .9rem;
+      align-items: flex-start;
+      padding: .9rem 1rem;
+      border-radius: 20px;
+      background: rgba(255,255,255,.78);
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, rgba(15,118,110,.16), rgba(196,138,58,.22));
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: .15rem;
+    }
+    .contact-item strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .stats-grid,
+    .brands-grid,
+    .product-grid,
+    .benefits-grid,
+    .gallery-grid,
+    .testimonials-grid,
+    .footer-grid { display: grid; gap: 1.25rem; }
+
+    .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stat-card {
+      padding: 1.5rem;
+      border-radius: 24px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .stat-card strong {
+      display: block;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--primary-dark);
+      margin-bottom: .25rem;
+    }
+    .stat-card span { color: var(--muted); }
+
+    .brands-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .brand-card {
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,118,110,.03), rgba(196,138,58,.05));
+      pointer-events: none;
+    }
+    .brand-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .brand-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(15,118,110,.18);
+    }
+    .brand-card:nth-child(1) .brand-badge { background: linear-gradient(135deg, #0f766e, #14958b); }
+    .brand-card:nth-child(2) .brand-badge { background: linear-gradient(135deg, #c48a3a, #a06b22); }
+    .brand-card:nth-child(3) .brand-badge { background: linear-gradient(135deg, #6b5ccf, #8c7cff); }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .chip {
+      padding: .45rem .72rem;
+      border-radius: 999px;
+      background: #f4f6f8;
+      border: 1px solid rgba(23,32,38,.08);
+      color: #344049;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    .collections {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+    .showcase-card {
+      overflow: hidden;
+      min-height: 100%;
+    }
+    .showcase-media {
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+    }
+    .showcase-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .showcase-body {
+      padding: 1.6rem;
+    }
+    .showcase-list {
+      display: grid;
+      gap: 1rem;
+    }
+    .mini-card {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      overflow: hidden;
+    }
+    .mini-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .mini-card .mini-body { padding: 1rem; }
+    .tag {
+      display: inline-flex;
+      padding: .38rem .65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #825714;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .product-card { overflow: hidden; }
+    .product-image {
+      aspect-ratio: 4 / 3.3;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .product-card:hover .product-image img { transform: scale(1.06); }
+    .product-body { padding: 1.2rem; }
+    .product-body h3 { font-size: 1.2rem; margin: .55rem 0; }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: .75rem;
+      align-items: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .price-pill {
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .benefits-wrap {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+    .benefit-feature {
+      padding: 1.8rem;
+      background: linear-gradient(135deg, #10353a, #163d47);
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+    .benefit-feature::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      bottom: -90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+    }
+    .benefit-feature p { color: rgba(255,255,255,.78); }
+    .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .benefit-card { padding: 1.35rem; }
+    .benefit-card h4 { margin: .75rem 0 .45rem; font-size: 1.08rem; }
+    .benefit-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(15,118,110,.12), rgba(196,138,58,.18));
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gallery-item {
+      position: relative;
+      min-height: 320px;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 1.1rem;
+      color: #fff;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.74));
+    }
+
+    .testimonials-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .testimonial-card { padding: 1.5rem; }
+    .stars { color: var(--accent); font-size: 1.1rem; letter-spacing: .14em; }
+    .quote { margin: .95rem 0 1.1rem; color: #3d484f; }
+    .who { display: flex; align-items: center; gap: .85rem; }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+    .faq-card,
+    .contact-card,
+    .form-card { padding: 1.6rem; }
+    .faq-list { display: grid; gap: .85rem; }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1rem;
+      background: #fff;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      position: relative;
+      padding-right: 1.6rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: .8rem; color: var(--muted); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+    .info-stack { display: grid; gap: .9rem; margin-top: 1.25rem; }
+    .info-row {
+      display: flex;
+      gap: .9rem;
+      align-items: flex-start;
+      padding: 1rem;
+      background: #f8fafb;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    .info-row .dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(15,118,110,.12), rgba(196,138,58,.2));
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .hours-list { display: grid; gap: .55rem; margin-top: .9rem; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: .55rem;
+      border-bottom: 1px dashed rgba(23,32,38,.1);
+    }
+    form { display: grid; gap: .95rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .95rem; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(23,32,38,.12);
+      background: #fff;
+      padding: .95rem 1rem;
+      border-radius: 16px;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(15,118,110,.45);
+      box-shadow: 0 0 0 4px rgba(15,118,110,.09);
+    }
+    textarea { min-height: 150px; resize: vertical; }
+    .quick-actions {
+      display: flex;
+      gap: .8rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .map-frame {
+      margin-top: 1rem;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 280px;
+    }
+    .map-frame iframe { width: 100%; height: 100%; min-height: 280px; border: 0; }
+
+    footer {
+      background: #102126;
+      color: rgba(255,255,255,.78);
+      padding: 4rem 0 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-grid { grid-template-columns: 1.1fr .8fr .8fr .9fr; }
+    .footer-brand p, .footer-links a, .footer-note { color: rgba(255,255,255,.72); }
+    .footer-links { display: grid; gap: .65rem; }
+    .footer-links a:hover { color: #fff; }
+    .socials { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 1rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+      font-weight: 700;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 1.6rem;
+      margin-top: 1.6rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 16px 34px rgba(37,211,102,.34);
+      z-index: 1000;
+    }
+    .whatsapp-float:hover { transform: translateY(-3px); }
+    .whatsapp-float svg { width: 30px; height: 30px; fill: currentColor; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .collections,
+      .benefits-wrap,
+      .faq-wrap,
+      .contact-layout,
+      .footer-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brands-grid,
+      .testimonials-grid,
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .nav-links,
+      .nav-actions .phone-pill { display: none; }
+      .mobile-menu {
+        display: none;
+        padding: 0 0 1rem;
+      }
+      .mobile-menu.open { display: grid; }
+      .mobile-menu-inner {
+        display: grid;
+        gap: .55rem;
+        background: rgba(255,255,255,.88);
+        border: 1px solid var(--border);
+        padding: 1rem;
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+      }
+      .mobile-menu a {
+        padding: .85rem 1rem;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid rgba(23,32,38,.08);
+        font-weight: 700;
+      }
+      .hero { min-height: auto; padding-top: 3rem; }
+      .hero-highlight strong { font-size: 1.05rem; }
+      .hero-highlights { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 4.3rem 0; }
+      .container { width: min(var(--max), calc(100% - 1rem)); }
+      .contact-strip,
+      .stats-grid,
+      .brands-grid,
+      .product-grid,
+      .benefits-grid,
+      .gallery-grid,
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .mini-card { grid-template-columns: 1fr; }
+      .hero-actions,
+      .quick-actions { flex-direction: column; align-items: stretch; }
+      .btn, .btn-outline { width: 100%; }
+      .hero-panel { padding: 1rem; border-radius: 24px; }
+      .panel-meta { flex-direction: column; align-items: flex-start; }
+      .brand-text strong { font-size: .9rem; }
+      .brand-text span { font-size: .74rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="Kibwezi Tiles & Ceramics Home">
+          <span class="brand-mark">K</span>
+          <span class="brand-text">
+            <strong>KIBWEZI TILES & CERAMICS</strong>
+            <span>Premium tiles, sanitaryware & bathroom solutions</span>
+          </span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#brands">Brands</a>
+          <a href="#collections">Collections</a>
+          <a href="#products">Featured</a>
+          <a href="#about">Why Us</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="phone-pill" href="tel:+254726328450">📞 +254 726 328 450</a>
+          <a class="btn" href="#contact">Get a Quote</a>
+          <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation">
+        <div class="mobile-menu-inner">
+          <a href="#home">Home</a>
+          <a href="#brands">Brands</a>
+          <a href="#collections">Collections</a>
+          <a href="#products">Featured</a>
+          <a href="#about">Why Choose Us</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+          <a href="tel:+254726328450">Call Us</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal visible">
+          <div class="eyebrow" style="color:#e6f4f2;">Trusted showroom in Nairobi</div>
+          <h1>Transform your space with elegant tiles and modern bathroom finishes.</h1>
+          <p>
+            From premium floor and wall tiles to sinks, toilets, vanities and accessories,
+            Kibwezi Tiles & Ceramics helps homeowners, contractors and interior designers create refined spaces with confidence.
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn">Browse Featured Products</a>
+            <a href="https://wa.me/254726328450?text=Hello%2C%20I%27m%20interested%20in%20your%20tiles%20and%20sanitaryware." target="_blank" rel="noopener" class="btn-outline">Chat on WhatsApp</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="hero-highlight">
+              <strong>Premium Selection</strong>
+              <span>Tiles, sanitaryware, sinks, toilets and interior finishes.</span>
+            </div>
+            <div class="hero-highlight">
+              <strong>Design Guidance</strong>
+              <span>Advice on style, color pairing and surface selection.</span>
+            </div>
+            <div class="hero-highlight">
+              <strong>Reliable Support</strong>
+              <span>Fast inquiries, showroom assistance and project quotations.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal">
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1616594039964-3c7f22eebf75?auto=format&fit=crop&w=900&q=80" alt="Elegant showroom-inspired bathroom and tile setting" />
+          </div>
+          <div class="panel-meta">
+            <span class="badge">Featured collection</span>
+            <span class="price">From KES 650/sq ft</span>
+          </div>
+          <h3 style="font-size:1.4rem; margin-bottom:.45rem;">Luxury finishes for kitchens, bathrooms and living spaces</h3>
+          <p style="color:rgba(255,255,255,.78);">
+            Discover marble-effect porcelain, wood-look tiles, geometric statements and durable sanitaryware designed for modern Kenyan homes.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="floating-contact">
+      <div class="container">
+        <div class="contact-strip">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <small>Location</small>
+              <strong>Mwihoko, Nairobi, Kenya</strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div>
+              <small>Opening hours</small>
+              <strong>Mon - Sat: 9:00 AM - 6:00 PM</strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">☎</div>
+            <div>
+              <small>Call or WhatsApp</small>
+              <strong><a href="tel:+254726328450">+254 726 328 450</a></strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉</div>
+            <div>
+              <small>Email us</small>
+              <strong><a href="mailto:ultimateceramics@gmail.com">ultimateceramics@gmail.com</a></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <article class="stat-card">
+            <strong>3+</strong>
+            <span>curated tile brands highlighted on site</span>
+          </article>
+          <article class="stat-card">
+            <strong>20+</strong>
+            <span>style directions across floors, walls and bathrooms</span>
+          </article>
+          <article class="stat-card">
+            <strong>1-stop</strong>
+            <span>destination for tiles, sinks, toilets and fittings</span>
+          </article>
+          <article class="stat-card">
+            <strong>Fast</strong>
+            <span>quote requests via call, email or WhatsApp</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="brands">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Signature brands</div>
+            <h2>Curated tile brands for timeless and modern interiors</h2>
+          </div>
+          <p class="lead">We’ve expanded the brand section with cleaner hierarchy, stronger visual identity, and value-focused details so visitors understand the differences at a glance.</p>
+        </div>
+
+        <div class="brands-grid">
+          <article class="card brand-card reveal">
+            <div class="brand-top">
+              <div>
+                <div class="brand-badge">T</div>
+              </div>
+              <span class="tag">Best seller</span>
+            </div>
+            <h3>Twyford</h3>
+            <p class="muted">Premium ceramic and porcelain solutions with polished, matte, marble-look and wood-look finishes suited for residential and commercial spaces.</p>
+            <div class="chip-row">
+              <span class="chip">Porcelain</span>
+              <span class="chip">Marble-effect</span>
+              <span class="chip">Easy maintenance</span>
+            </div>
+          </article>
+
+          <article class="card brand-card reveal">
+            <div class="brand-top">
+              <div>
+                <div class="brand-badge">F</div>
+              </div>
+              <span class="tag">Elegant finish</span>
+            </div>
+            <h3>Frencia</h3>
+            <p class="muted">Refined, European-inspired tile aesthetics ideal for statement walls, boutique interiors and tasteful home upgrades with warm visual character.</p>
+            <div class="chip-row">
+              <span class="chip">Feature walls</span>
+              <span class="chip">Decorative surfaces</span>
+              <span class="chip">Classic appeal</span>
+            </div>
+          </article>
+
+          <article class="card brand-card reveal">
+            <div class="brand-top">
+              <div>
+                <div class="brand-badge">M</div>
+              </div>
+              <span class="tag">Modern style</span>
+            </div>
+            <h3>MICASSO</h3>
+            <p class="muted">Contemporary collections with bold patterns, subtle textures and modern palettes for sophisticated living rooms, kitchens and bathrooms.</p>
+            <div class="chip-row">
+              <span class="chip">Geometric styles</span>
+              <span class="chip">Contemporary</span>
+              <span class="chip">Design-led</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Collections</div>
+            <h2>Better structure for tiles, sanitaryware and room inspiration</h2>
+          </div>
+          <p class="lead">This section fills the gap between browsing brands and browsing products by showing shoppers what kinds of spaces and finishes they can create.</p>
+        </div>
+
+        <div class="collections">
+          <article class="card showcase-card reveal">
+            <div class="showcase-media">
+              <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80" alt="Modern living room with polished tile finish" />
+            </div>
+            <div class="showcase-body">
+              <span class="tag">Interior inspiration</span>
+              <h3 style="margin:.85rem 0; font-size:1.7rem;">Tiles that balance durability, elegance and everyday practicality</h3>
+              <p class="muted">Choose from floor tiles, wall tiles, bathroom tiles and decorative accents designed for kitchens, living areas, showers, laundries and commercial interiors.</p>
+              <div class="chip-row">
+                <span class="chip">Floor tiles</span>
+                <span class="chip">Wall tiles</span>
+                <span class="chip">Bathroom finishes</span>
+                <span class="chip">Accent surfaces</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="showcase-list">
+            <article class="card mini-card reveal">
+              <img src="https://images.unsplash.com/photo-1584622781867-0b4f1b5eb2d5?auto=format&fit=crop&w=800&q=80" alt="Bathroom sanitaryware with sink and faucet" />
+              <div class="mini-body">
+                <span class="tag">Sanitaryware</span>
+                <h3>Modern sinks, toilets and bathroom essentials</h3>
+                <p class="muted">Wall-mounted sinks, under-mount kitchen sinks, close-coupled toilets and sleek bathroom options for compact and spacious layouts.</p>
+              </div>
+            </article>
+
+            <article class="card mini-card reveal">
+              <img src="https://images.unsplash.com/photo-1617104551722-3b2d5136646f?auto=format&fit=crop&w=800&q=80" alt="Textured wall tile closeup" />
+              <div class="mini-body">
+                <span class="tag">Textures & patterns</span>
+                <h3>Create standout feature walls and statement zones</h3>
+                <p class="muted">Layer subtle stone textures, geometric patterns and marble visuals to add depth and premium character to interiors.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Featured picks</div>
+            <h2>Refined product cards with clearer pricing and use cases</h2>
+          </div>
+          <p class="lead">We kept your main products, then improved the presentation so they feel premium, easier to scan, and more credible for real buyers.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="card product-card reveal">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1622372732946-607521137da6?auto=format&fit=crop&w=900&q=80" alt="Marble effect porcelain tile" />
+            </div>
+            <div class="product-body">
+              <span class="tag">Twyford</span>
+              <h3>Marble Effect Porcelain</h3>
+              <p class="muted">Luxurious Carrara-inspired finish for elegant floors and feature walls. Durable, stain-resistant and simple to maintain.</p>
+              <div class="product-meta">
+                <span class="price-pill">KES 650/sq ft</span>
+                <a href="#contact" class="btn" style="min-height:46px;padding:0 1rem;">Request Quote</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card product-card reveal">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1618219877085-0918f25214df?auto=format&fit=crop&w=900&q=80" alt="Geometric patterned tile" />
+            </div>
+            <div class="product-body">
+              <span class="tag">MICASSO</span>
+              <h3>Geometric Pattern Tiles</h3>
+              <p class="muted">A bold decorative option for kitchens, splashbacks, accent walls and statement interior zones with a clean modern look.</p>
+              <div class="product-meta">
+                <span class="price-pill">KES 890/sq ft</span>
+                <a href="#contact" class="btn" style="min-height:46px;padding:0 1rem;">Request Quote</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card product-card reveal">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Wood effect tile" />
+            </div>
+            <div class="product-body">
+              <span class="tag">Twyford</span>
+              <h3>Wood Effect Porcelain</h3>
+              <p class="muted">Warm timber-inspired appeal with superior moisture resistance, making it ideal for stylish homes without the upkeep of real wood.</p>
+              <div class="product-meta">
+                <span class="price-pill">KES 720/sq ft</span>
+                <a href="#contact" class="btn" style="min-height:46px;padding:0 1rem;">Request Quote</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card product-card reveal">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Under-mount stainless steel sink" />
+            </div>
+            <div class="product-body">
+              <span class="tag">Sanitaryware</span>
+              <h3>Under-mount Kitchen Sink</h3>
+              <p class="muted">Durable stainless steel sink with a neat modern profile, ideal for kitchens that need easy cleaning and a refined finish.</p>
+              <div class="product-meta">
+                <span class="price-pill">KES 12,500</span>
+                <a href="#contact" class="btn" style="min-height:46px;padding:0 1rem;">Request Quote</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="benefits-wrap">
+          <article class="card benefit-feature reveal">
+            <div class="eyebrow" style="color:#bfe6e2;">Why customers choose us</div>
+            <h2 style="font-size:clamp(2rem,3.2vw,2.8rem); margin-bottom:1rem;">Professional presentation, practical buying experience</h2>
+            <p>
+              Your original page had strong starting content, but this redesign adds missing structure: a stronger value proposition,
+              clearer product grouping, benefits, FAQs, an improved mobile menu, stronger CTAs, and a cleaner showroom-style visual identity.
+            </p>
+            <div class="quick-actions">
+              <a href="tel:+254726328450" class="btn" style="background:linear-gradient(135deg,#c48a3a,#a77025);box-shadow:none;">Call Now</a>
+              <a href="#faq" class="btn-outline">View FAQs</a>
+            </div>
+          </article>
+
+          <div class="benefits-grid">
+            <article class="card benefit-card reveal">
+              <div class="benefit-icon">01</div>
+              <h4>Curated quality</h4>
+              <p class="muted">Premium-looking finishes and dependable materials for residential and commercial spaces.</p>
+            </article>
+            <article class="card benefit-card reveal">
+              <div class="benefit-icon">02</div>
+              <h4>Style guidance</h4>
+              <p class="muted">Support in selecting finishes that suit modern, luxury, classic or minimalist interiors.</p>
+            </article>
+            <article class="card benefit-card reveal">
+              <div class="benefit-icon">03</div>
+              <h4>Responsive contact options</h4>
+              <p class="muted">Call, email and WhatsApp channels placed prominently across the entire site.</p>
+            </article>
+            <article class="card benefit-card reveal">
+              <div class="benefit-icon">04</div>
+              <h4>Responsive layouts</h4>
+              <p class="muted">Optimized for mobile, tablet and desktop with better spacing, readability and navigation.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Gallery</div>
+            <h2>Showroom-inspired visual presentation</h2>
+          </div>
+          <p class="lead">A more polished gallery helps customers imagine the final result in living rooms, kitchens and bathrooms.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1000&q=80" alt="Elegant bathroom tile design" />
+            <div class="gallery-overlay">
+              <h3>Bathroom elegance</h3>
+              <p>Refined combinations for vanities, walls and wet areas.</p>
+            </div>
+          </article>
+          <article class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80" alt="Modern kitchen interior with tiles" />
+            <div class="gallery-overlay">
+              <h3>Kitchen surfaces</h3>
+              <p>Durable and stylish tile options for busy homes.</p>
+            </div>
+          </article>
+          <article class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80" alt="Living room with premium interior finish" />
+            <div class="gallery-overlay">
+              <h3>Living spaces</h3>
+              <p>Elegant finishes that elevate modern interiors.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Testimonials</div>
+            <h2>Trust-building details that were missing</h2>
+          </div>
+          <p class="lead">We preserved the review idea, but styled it more professionally so it feels consistent with a premium showroom brand.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="card testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="quote">“Excellent quality tiles and very helpful service. The team made it easy to choose a finish that worked beautifully for our kitchen renovation.”</p>
+            <div class="who">
+              <div class="avatar">JW</div>
+              <div>
+                <strong>James Waweru</strong>
+                <div class="muted">Nairobi</div>
+              </div>
+            </div>
+          </article>
+          <article class="card testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="quote">“I purchased sanitaryware for a bathroom project and the overall experience felt smooth, professional and worth the price.”</p>
+            <div class="who">
+              <div class="avatar">MA</div>
+              <div>
+                <strong>Mary Akinyi</strong>
+                <div class="muted">Kiambu</div>
+              </div>
+            </div>
+          </article>
+          <article class="card testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="quote">“Great selection of modern tiles. I especially liked the design direction and the variety available for feature walls and living spaces.”</p>
+            <div class="who">
+              <div class="avatar">PK</div>
+              <div>
+                <strong>Peter Kariuki</strong>
+                <div class="muted">Thika</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <article class="card faq-card reveal">
+          <div class="eyebrow">Frequently asked questions</div>
+          <h2 style="font-size:clamp(2rem,3vw,2.7rem); margin-bottom:.9rem;">Helpful answers for first-time buyers and project owners</h2>
+          <p class="lead" style="max-width:none;">
+            This FAQ section was added because it is often missing from basic business landing pages, yet it improves trust, reduces friction and helps buyers take action faster.
+          </p>
+        </article>
+
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Do you stock both tiles and sanitaryware?</summary>
+            <p>Yes. The site highlights tiles, sinks, toilets and bathroom-related products so visitors can view Kibwezi Tiles & Ceramics as a one-stop interior finishing destination.</p>
+          </details>
+          <details>
+            <summary>Can I inquire about pricing and availability?</summary>
+            <p>Yes. Customers can call, email or use WhatsApp to request quotations, availability details or guidance on suitable products for their space.</p>
+          </details>
+          <details>
+            <summary>Is the website responsive for phones and tablets?</summary>
+            <p>Yes. This redesign includes dedicated responsiveness for mobile, tablet and desktop layouts, including a mobile menu and improved card stacking.</p>
+          </details>
+          <details>
+            <summary>Can this page be expanded later with ecommerce or catalog filters?</summary>
+            <p>Absolutely. The structure now supports future additions like product filters, catalog pages, order forms, inventory badges or full ecommerce functionality.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Contact us</div>
+            <h2>A stronger contact section with more useful details</h2>
+          </div>
+          <p class="lead">We added better hierarchy, service-oriented contact prompts, a product-interest dropdown and cleaner store information.</p>
+        </div>
+
+        <div class="contact-layout">
+          <article class="card contact-card reveal">
+            <span class="tag">Visit our showroom</span>
+            <h3 style="font-size:1.8rem; margin:.9rem 0;">Kibwezi Tiles & Ceramics, Mwihoko Nairobi</h3>
+            <p class="muted">Speak with us about flooring, wall tiles, bathroom fittings, kitchen sinks, sanitaryware and design-friendly product recommendations.</p>
+
+            <div class="info-stack">
+              <div class="info-row">
+                <div class="dot">📍</div>
+                <div>
+                  <strong>Address</strong>
+                  <div class="muted">Mwihoko, Nairobi, Kenya</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="dot">📞</div>
+                <div>
+                  <strong>Phone / WhatsApp</strong>
+                  <div class="muted"><a href="tel:+254726328450">+254 726 328 450</a></div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="dot">✉</div>
+                <div>
+                  <strong>Email</strong>
+                  <div class="muted"><a href="mailto:ultimateceramics@gmail.com">ultimateceramics@gmail.com</a></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hours-list">
+              <div class="hours-row"><span>Monday - Saturday</span><strong>9:00 AM - 6:00 PM</strong></div>
+              <div class="hours-row"><span>Sunday</span><strong>Closed</strong></div>
+            </div>
+
+            <div class="quick-actions">
+              <a class="btn" href="https://wa.me/254726328450?text=Hello%2C%20I%27d%20like%20a%20quote%20for%20tiles%20or%20sanitaryware." target="_blank" rel="noopener">WhatsApp Us</a>
+              <a class="btn-outline" style="color:var(--text);border-color:var(--border);background:#fff;" href="mailto:ultimateceramics@gmail.com">Send Email</a>
+            </div>
+
+            <div class="map-frame">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.499274167312!2d36.8951206!3d-1.2052377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f15d8d89e55f3%3A0x8ea972bb0b4f8cc6!2sMwihoko%2C%20Kenya!5e0!3m2!1sen!2ske!4v1710000000000!5m2!1sen!2ske" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </article>
+
+          <article class="card form-card reveal">
+            <span class="tag">Quick inquiry</span>
+            <h3 style="font-size:1.8rem; margin:.9rem 0;">Request a quote or product consultation</h3>
+            <p class="muted" style="margin-bottom:1rem;">A more professional form experience with clearer fields helps visitors ask for exactly what they need.</p>
+            <form id="contactForm">
+              <div class="form-grid">
+                <input type="text" name="name" placeholder="Full name" required />
+                <input type="tel" name="phone" placeholder="Phone number" required />
+              </div>
+              <div class="form-grid">
+                <input type="email" name="email" placeholder="Email address" required />
+                <select name="interest" aria-label="Product interest">
+                  <option value="">Product interest</option>
+                  <option>Floor Tiles</option>
+                  <option>Wall Tiles</option>
+                  <option>Bathroom Tiles</option>
+                  <option>Sinks</option>
+                  <option>Toilets</option>
+                  <option>General Inquiry</option>
+                </select>
+              </div>
+              <textarea name="message" placeholder="Tell us about your project, preferred style, budget range or quantities needed" required></textarea>
+              <button class="btn" type="submit">Send Inquiry</button>
+              <p class="muted" id="formFeedback">We’ll use your details only to respond to your inquiry.</p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand" style="margin-bottom:1rem; align-items:center;">
+            <span class="brand-mark">K</span>
+            <span class="brand-text">
+              <strong style="color:#fff;">KIBWEZI TILES & CERAMICS</strong>
+              <span style="color:rgba(255,255,255,.62);">Premium finishes for refined spaces</span>
+            </span>
+          </div>
+          <p>Professional tile and sanitaryware presentation for homeowners, builders and interior design projects across Nairobi and nearby areas.</p>
+          <div class="socials">
+            <a href="https://tiktok.com/@kibwezitiles" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://facebook.com/UltimateCeramicsMedia" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://wa.me/254726328450" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="color:#fff; margin-bottom:1rem;">Explore</h4>
+          <div class="footer-links">
+            <a href="#brands">Brands</a>
+            <a href="#collections">Collections</a>
+            <a href="#products">Featured Products</a>
+            <a href="#about">Why Choose Us</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="color:#fff; margin-bottom:1rem;">Company</h4>
+          <div class="footer-links">
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+            <a href="tel:+254726328450">Call Now</a>
+            <a href="mailto:ultimateceramics@gmail.com">Email Us</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="color:#fff; margin-bottom:1rem;">Showroom details</h4>
+          <p class="footer-note">Mwihoko, Nairobi, Kenya</p>
+          <p class="footer-note">Mon - Sat: 9:00 AM - 6:00 PM</p>
+          <p class="footer-note">Phone: +254 726 328 450</p>
+          <p class="footer-note">Email: ultimateceramics@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Kibwezi Tiles & Ceramics. All rights reserved.</p>
+        <p>Designed for mobile, tablet and desktop experiences.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/254726328450?text=Hello%2C%20I%27m%20interested%20in%20your%20products." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19.077 4.928C17.191 3.041 14.683 2 12.006 2 6.798 2 2.548 6.193 2.54 11.393c-.003 1.73.451 3.425 1.312 4.932L2.52 21.48l5.262-1.356c1.44.794 3.063 1.213 4.73 1.214h.004c5.2 0 9.456-4.195 9.464-9.396.003-2.512-.972-4.876-2.86-6.764zM12.02 19.688h-.003c-1.471 0-2.913-.396-4.16-1.14l-.298-.177-3.122.805.835-3.045-.195-.31c-.792-1.26-1.21-2.72-1.208-4.223.007-4.325 3.527-7.84 7.86-7.84 2.1.002 4.072.82 5.553 2.306 1.48 1.485 2.295 3.46 2.293 5.56-.008 4.328-3.526 7.844-7.85 7.844zm4.313-5.88c-.237-.118-1.4-.69-1.617-.77-.218-.078-.376-.118-.534.118-.158.235-.614.77-.753.927-.138.158-.276.177-.514.06-.95-.473-1.57-.845-2.2-1.412-.825-.735-1.382-1.59-1.543-1.86-.16-.27-.017-.416.12-.55.124-.118.276-.308.414-.462.138-.154.184-.264.276-.44.092-.177.046-.33-.023-.463-.07-.132-.534-1.286-.732-1.76-.193-.46-.39-.398-.534-.406-.14-.007-.3-.01-.46-.01-.177 0-.46.066-.7.33-.24.264-.92.9-.92 2.194 0 1.294.942 2.544 1.074 2.72.132.176 1.796 2.86 4.38 3.907.612.247 1.09.395 1.462.506.614.183 1.174.157 1.616.095.493-.068 1.4-.572 1.597-1.125.197-.553.197-1.027.138-1.125-.06-.098-.22-.158-.457-.276z"/>
+    </svg>
+  </a>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+    const desktopNavLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('main section[id]');
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileMenu.classList.contains('open')) {
+          mobileMenu.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const setActiveLink = () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = window.scrollY;
+        const offset = section.offsetTop - 140;
+        const height = section.offsetHeight;
+        if (top >= offset && top < offset + height) current = section.id;
+      });
+
+      desktopNavLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    };
+
+    setActiveLink();
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+
+    const form = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    form?.addEventListener('submit', function (e) {
+      e.preventDefault();
+      feedback.textContent = 'Thank you for your inquiry. We will get back to you shortly.';
+      feedback.style.color = '#0f766e';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
